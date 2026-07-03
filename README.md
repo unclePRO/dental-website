@@ -22,8 +22,8 @@ Follow these steps to set up the project locally.
 
 ### 1. Clone the repository
 ```bash
-git clone <repository-url>
-cd dental-clinic
+git clone https://github.com/unclePRO/dental-website
+cd dental-website
 ```
 
 ### 2. Install dependencies
