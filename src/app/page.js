@@ -1,65 +1,73 @@
-import Image from "next/image";
+import Link from 'next/link';
+import AchievementCard from '../components/AchievementCard';
 
 export default function Home() {
+  // Sample data to map over
+  const achievements = [
+    {
+      year: "2023",
+      title: "Fellowship in Implantology",
+      description: "Awarded by the International Congress of Oral Implantologists for excellence in dental implant surgery."
+    },
+    {
+      year: "2021",
+      title: "Best Dental Clinic Award",
+      description: "Recognized by the State Medical Board for maintaining the highest standards in patient care and hygiene."
+    },
+    {
+      year: "2018",
+      title: "Advanced Orthodontics Cert",
+      description: "Completed specialized training in invisible aligners and modern orthodontic correction techniques."
+    }
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="flex flex-col items-center w-full">
+      {/* Hero Section */}
+      <section className="flex flex-col items-center justify-center min-h-[70vh] px-6 text-center w-full max-w-4xl mx-auto">
+        <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-zinc-700 mb-6">
+          Precision dentistry. <br className="hidden md:block"/>
+          <span className="text-zinc-400">Exceptional care.</span>
+        </h1>
+        
+        <p className="text-lg md:text-xl text-zinc-500 max-w-2xl mb-10 font-light leading-relaxed">
+          Over 15 years of experience delivering advanced oral healthcare and transforming smiles with state-of-the-art technology.
+        </p>
+
+        <div className="flex items-center space-x-4">
+          <Link 
+            href="/book" 
+            className="flex items-center bg-zinc-900 text-white px-8 py-3.5 rounded-full text-md font-medium hover:bg-zinc-800 transition-all hover:scale-105 shadow-md"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Book Appointment
+          </Link>
         </div>
-      </main>
+      </section>
+
+      {/* Achievements Section */}
+      <section className="w-full bg-white py-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="mb-12 md:mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-zinc-900">
+              Credentials & Recognition
+            </h2>
+            <p className="mt-4 text-zinc-500 text-lg">
+              Committed to continuous education and clinical excellence.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {achievements.map((achievement, index) => (
+              <AchievementCard 
+                key={index}
+                year={achievement.year}
+                title={achievement.title}
+                description={achievement.description}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
